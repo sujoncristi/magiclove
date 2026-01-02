@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Universe</title>
+    <style>
+        * { cursor: none; } /* কাস্টম কার্সরের জন্য */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #0f0c29;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        #cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 20px #fff, 0 0 40px #ff00de;
+            z-index: 9999;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            max-width: 400px;
+            text-align: center;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { transform: scale(1.1); box-shadow: 0 0 20px #ff00cc; }
+
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: explode 1s forwards;
+        }
+
+        @keyframes explode {
+            to { transform: translate(var(--x), var(--y)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div class="card" id="main-box">
+        <h2>আপনার নাম কি? ✨</h2>
+        <input type="text" id="userName" placeholder="এখানে নাম লিখুন...">
+        <br>
+        <button onclick="startMagic()">ম্যাজিক দেখুন</button>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+
+        // মাউস ট্রেইল ইফেক্ট
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            
+            const x = (Math.random() - 0.5) * 100 + 'px';
+            const y = (Math.random() - 0.5) * 100 + 'px';
+            sparkle.style.setProperty('--x', x);
+            sparkle.style.setProperty('--y', y);
+            
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+
+        function startMagic() {
+            const name = document.getElementById('userName').value || "প্রিয় বন্ধু";
+            document.getElementById('bgMusic').play();
+            
+            const quotes = [
+                "আপনি অনেক সাহসী এবং ধৈর্যশীল!",
+                "আপনার চারপাশের মানুষ আপনাকে পেয়ে ধন্য!",
+                "আপনার হাসিটা পৃথিবীর অন্যতম সুন্দর দৃশ্য।",
+                "আজকের দিনটি আপনার জীবনের সেরা দিন হতে যাচ্ছে।"
+            ];
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
+            document.getElementById('main-box').innerHTML = `
+                <h1 style="color: #ff00cc;">${name},</h1>
+                <p style="font-size: 1.4rem; line-height: 1.5;">${randomQuote}</p>
+                <div style="font-size: 50px; margin-top: 20px;">😇💖✨</div>
+                <p style="font-size: 0.9rem; margin-top: 20px; opacity: 0.7;">মাউস নাড়িয়ে দেখুন, আপনার চারপাশটা কত উজ্জ্বল!</p>
+                <button onclick="location.reload()" style="margin-top:20px">আবার পড়ুন</button>
+            `;
+
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '✨';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.color = 'gold';
+            heart.style.fontSize = '20px';
+            heart.style.transition = '4s';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.transform = 'translateY(-110vh)';
+                heart.style.opacity = '0';
+            }, 100);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
